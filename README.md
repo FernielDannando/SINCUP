@@ -1,5 +1,7 @@
 # SINCUP — Unified Machine Learning Platform
 
+[![Python Tests](https://github.com/FernielDannando/SINCUP/actions/workflows/tests.yml/badge.svg)](https://github.com/FernielDannando/SINCUP/actions/workflows/tests.yml)
+
 **An interactive Python application for clustering, classification, regression, and exploratory data analysis.**
 
 SINCUP is a machine learning application built with Python, Streamlit, and scikit-learn. It provides a unified interface for exploring datasets, training machine learning models, evaluating their performance, and visualizing results.
@@ -136,7 +138,25 @@ streamlit run Clusters.py
 
 The application will provide a local URL that can be opened in your browser.
 
-**Note:** Installation and execution instructions should be validated against the current repository environment.
+The optional HDBSCAN dependency is not required for the core application.
+
+## Development and tests
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest tests/ -v
+```
+
+The repository contains unit tests for numeric feature selection, feature/target separation, missing-value imputation and scaling. GitHub Actions runs these tests on Python 3.13 for pushes and pull requests targeting `main`.
+
+```text
+SINCUP/
+├── Clusters.py              # Streamlit application and ML workflows
+├── requirements.txt         # Runtime dependencies
+├── requirements-dev.txt     # Development dependencies
+├── tests/                   # Data processing tests
+└── .github/workflows/       # Continuous integration
+```
 
 ## Current Architecture
 
@@ -147,10 +167,10 @@ The architecture is being reviewed for improved modularity, testability, and mai
 ## Planned Improvements
 
 - Separate machine learning algorithms from the user interface.
-- Introduce automated unit and integration tests.
+- Extend automated unit coverage and add integration tests.
 - Improve dataset validation and error handling.
 - Strengthen model evaluation and reproducibility.
-- Add dependency management and continuous integration.
+- Extend dependency management and continuous integration checks.
 - Improve performance when processing larger datasets.
 - Expand technical documentation.
 
